@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E1213">
+<meta name="description" content="The ChopRead members tool is being rebuilt and hardened. Join the waitlist for launch.">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.svg">
+<meta property="og:title" content="ChopRead — Members tool launching soon">
+<meta property="og:description" content="We're rebuilding the tool on a secured backend. Join the waitlist.">
+<meta property="og:image" content="https://chopread.com/banner.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<title>ChopRead — Members tool launching soon</title>
+<style>
+  :root{
+    --bg:#0E1213; --panel:#16181D; --line:#242a2e;
+    --bone:#E8E8E2; --dim:#8a9a93; --faint:#5b6a64;
+    --amber:#C2790A; --amber-deep:#9A5E08; --amber-bright:#E0A92A;
+    --mono:'Courier New',ui-monospace,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--bone);line-height:1.6;
+    -webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+  .orb{position:fixed;border-radius:50%;filter:blur(100px);opacity:.45;z-index:0;pointer-events:none}
+  .orb.a{width:520px;height:520px;background:radial-gradient(circle,rgba(194,121,10,.20),transparent 70%);top:-180px;right:-140px}
+  .orb.b{width:440px;height:440px;background:radial-gradient(circle,rgba(224,169,42,.10),transparent 70%);bottom:-160px;left:-160px}
+  .grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.30;
+    background-image:linear-gradient(rgba(60,50,30,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(60,50,30,.18) 1px,transparent 1px);
+    background-size:46px 46px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0,#000 40%,transparent 100%)}
+
+  nav{position:relative;z-index:5;border-bottom:1px solid var(--line);background:rgba(14,18,19,.7);backdrop-filter:blur(10px)}
+  nav .wrap{max-width:1040px;margin:0 auto;padding:0 22px;height:62px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:bold;letter-spacing:1px;font-size:15px;color:var(--bone)}
+  .logo b{color:var(--amber)}
+  .home{font-size:13px;color:var(--dim);text-decoration:none;font-family:var(--mono);transition:color .15s}
+  .home:hover{color:var(--bone)}
+
+  main{flex:1;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;padding:60px 22px}
+  .card{max-width:560px;text-align:center}
+  .tag{font-family:var(--mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:18px;display:inline-block}
+  h1{font-size:38px;line-height:1.12;letter-spacing:-1px;font-weight:800;margin-bottom:18px}
+  h1 .hl{color:var(--amber)}
+  p.sub{color:var(--dim);font-size:16px;max-width:480px;margin:0 auto 30px}
+  p.sub b{color:var(--bone)}
+
+  form.wl{display:flex;gap:10px;max-width:440px;margin:0 auto 14px;flex-wrap:wrap;justify-content:center}
+  form.wl input{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);color:var(--bone);
+    font-family:var(--mono);font-size:14px;padding:14px 16px;border-radius:11px;outline:none;transition:border-color .15s}
+  form.wl input:focus{border-color:var(--amber-deep)}
+  form.wl button{background:linear-gradient(135deg,var(--amber),var(--amber-bright));color:#1a1000;border:none;
+    font-family:var(--sans);font-weight:700;font-size:15px;padding:14px 26px;border-radius:11px;cursor:pointer;transition:transform .12s,filter .15s}
+  form.wl button:hover{transform:translateY(-2px);filter:brightness(1.06)}
+  .wl-msg{min-height:20px;font-size:13px;color:var(--amber);font-family:var(--mono)}
+  .wl-msg.err{color:#e8c35a}
+
+  .links{margin-top:34px;font-family:var(--mono);font-size:13px}
+  .links a{color:var(--amber);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s}
+  .links a:hover{border-color:var(--amber)}
+  .sep{color:var(--faint);margin:0 12px}
+
+  footer{position:relative;z-index:1;text-align:center;padding:26px 22px;color:var(--faint);font-size:11px;font-family:var(--mono);border-top:1px solid var(--line)}
+  .disc{max-width:620px;margin:0 auto 8px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="orb a"></div><div class="orb b"></div><div class="grid-bg"></div>
+
+<nav><div class="wrap">
+  <div class="logo">
+    <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="2" y="2" width="60" height="60" rx="15" fill="#16181D" stroke="#3a2c10" stroke-width="1.5"/>
+      <path d="M10 44 L22 38 L30 41 L40 30 L54 16" stroke="url(#g)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="8" y1="34" x2="56" y2="34" stroke="#C2790A" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.65"/>
+      <circle cx="54" cy="16" r="3.4" fill="#E0A92A"/>
+      <defs><linearGradient id="g" x1="8" y1="46" x2="56" y2="14" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9A5E08"/><stop offset="1" stop-color="#E0A92A"/></linearGradient></defs>
+    </svg>
+    CHOP<b>READ</b>
+  </div>
+  <a class="home" href="https://chopread.com">chopread.com →</a>
+</div></nav>
+
+<main>
+  <div class="card">
+    <span class="tag">Members tool · in the shop</span>
+    <h1>The tool is being <span class="hl">rebuilt and hardened</span>.</h1>
+    <p class="sub">We're moving the engine to a secured backend so the dealer-flow and GEX logic
+      stays where it belongs. <b>Same tool, properly protected.</b> Drop your email and you'll be
+      first in when it relaunches.</p>
+
+    <!-- EDIT: paste your Formspree (or other) form endpoint into the action below. -->
+    <form class="wl" id="waitlist" action="https://formspree.io/f/xojoagzg" method="POST">
+      <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required>
+      <button type="submit">Notify me →</button>
+    </form>
+    <div class="wl-msg" id="wl-msg"></div>
+
+    <div class="links">
+      <a href="https://chopread.com">See what ChopRead does</a>
+      <span class="sep">·</span>
+      <a href="https://chopread.com/track-record.html">The track record</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="disc">Educational tools · not financial advice · trading carries substantial risk · past results do not predict future results</div>
+  © <span id="yr"></span> ChopRead · sift the chop
+</footer>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var wl=document.getElementById('waitlist');
+  wl.addEventListener('submit',function(ev){
+    var msg=document.getElementById('wl-msg');
+    var email=(wl.email&&wl.email.value||'').trim();
+    if(!email)return;
+    function ok(){ev.preventDefault?null:null;wl.style.display='none';msg.className='wl-msg';msg.textContent='✓ You\u2019re on the list — we\u2019ll email you at relaunch.';}
+    if(wl.action.indexOf('YOUR_FORM_ID')!==-1){
+      ev.preventDefault();
+      console.warn('Waitlist not wired: set your Formspree form id in the <form action>.');
+      ok();return;
+    }
+    ev.preventDefault();
+    fetch(wl.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(wl)})
+      .then(function(r){if(r.ok)ok();else{msg.className='wl-msg err';msg.textContent='That didn\u2019t go through — please try again.';}})
+      .catch(function(){msg.className='wl-msg err';msg.textContent='Network issue — please try again.';});
+  });
+</script>
+</body>
+</html>
